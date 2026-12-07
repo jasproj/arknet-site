@@ -84,6 +84,7 @@
   .demo input{flex:1 1 240px;padding:15px 16px;border-radius:6px;border:1px solid var(--oxblood-line);background:var(--oxblood-deep);color:var(--cream);font-size:15px}
   .demo button{background:var(--brass);color:var(--black);border:0;font-family:"Arial",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:15px 28px;border-radius:6px;font-size:14px;cursor:pointer}
   .demo button:hover{background:var(--brass-bright)}
+  .demo .soon{display:inline-block;margin-top:6px;padding:14px 26px;border:1px solid var(--brass);border-radius:6px;color:var(--brass-bright);font-family:"Arial",sans-serif;font-weight:700;letter-spacing:.5px}
   .demo .note{color:var(--cream-dim);font-size:13px;margin-top:14px}
   footer{text-align:center;padding:44px 24px 58px;color:var(--cream-dim);font-size:14px;border-top:1px solid var(--oxblood-line)}
   footer .fbrand{font-family:"Arial Black",sans-serif;letter-spacing:3px;color:var(--brass-bright);font-size:22px;margin-bottom:10px}
@@ -156,17 +157,13 @@
 <section class="demo" id="demo"><div class="wrap">
   <p class="eyebrow">Get started</p>
   <h2>See it work before the storm does</h2>
-  <p class="lead">Free local demo in Tampa Bay. Leave your email and we'll reach out.</p>
-  <form onsubmit="event.preventDefault();this.querySelector('.note').textContent='Thanks — we will be in touch shortly.';">
-    <input type="email" placeholder="your@email.com" required aria-label="Email">
-    <button type="submit">Request demo</button>
-    <div class="note"></div>
-  </form>
+  <p class="lead">Free local demos in Tampa Bay.</p>
+  <p class="soon">Demo sign-ups open shortly. Check back soon.</p>
 </div></section>
 <footer>
   <div class="fbrand">ARKNET<span class="tm">&trade;</span></div>
   <p>Off-grid knowledge, communication &amp; security. Tampa Bay, Florida.</p>
-  <p>arkgear.net &nbsp;&middot;&nbsp; <a href="mailto:hello@arkgear.net">hello@arkgear.net</a> &nbsp;&middot;&nbsp; [your phone]</p>
+  <p>arknetgear.com</p>
 </footer>
 </body>
 </html>
