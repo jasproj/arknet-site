@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARKNET — The internet for when there isn't one</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arknetgear.com/">
+<meta property="og:title" content="ARKNET — The internet for when there isn't one">
+<meta property="og:description" content="Rugged, off-grid devices for knowledge, communication and home security. No internet, no cell service, no power grid.">
+<meta property="og:image" content="https://arknetgear.com/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arknetgear.com/social.jpg">
 <meta name="description" content="ARKNET makes rugged, off-grid devices that put Wikipedia, maps, medical and survival guides, private communication and home security in your hands — with no internet, no cell service, and no power grid. Built in Tampa.">
 <style>
   :root{--oxblood:#4a1420;--oxblood-deep:#24090f;--oxblood-panel:#38101a;--oxblood-line:rgba(201,162,74,.35);--brass:#c9a24a;--brass-bright:#e8ca80;--cream:#f3ead6;--cream-dim:#c6b596;--black:#140809}
@@ -48,7 +57,9 @@
   .model .role{color:var(--brass-bright);text-transform:uppercase;letter-spacing:1.5px;font-size:12px;font-family:"Arial",sans-serif;margin-bottom:12px}
   .model p{color:var(--cream-dim);font-size:15.5px}
   .model .art{min-height:200px}
-  .model-img{display:block;width:100%;max-width:300px;height:340px;object-fit:cover;object-position:center;margin:0 auto;border-radius:12px;border:1px solid var(--oxblood-line);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+  .model-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--oxblood-line);box-shadow:0 10px 28px rgba(0,0,0,.55)}
+  .patch-img{display:block;width:270px;max-width:70%;height:auto;margin:0 auto 30px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+  .models,.who{background:linear-gradient(rgba(40,10,17,.74),rgba(40,10,17,.74)),url(texture.jpg);background-size:auto,512px 512px}
   .network{background:var(--oxblood-deep)}
   .netgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;max-width:900px;margin:0 auto}
   .netcard{text-align:center;background:var(--oxblood-panel);border:1px solid var(--oxblood-line);border-radius:12px;padding:22px 16px}
@@ -83,7 +94,7 @@
 <body>
 <nav><div class="wrap"><span class="navbrand">ARKNET<span class="tm">&trade;</span></span><a class="navcta" href="#demo">Free demo</a></div></nav>
 <header>
-  <div class="patch"><span class="brand">ARKNET<span class="tm">&trade;</span></span></div>
+  <img class="patch-img" src="patch.png" alt="ARKNET" width="520" height="260">
   <h1>When the grid goes down,<br>you stay online.</h1>
   <div class="rule"></div>
   <p class="tagline">The internet for when there isn't one.</p>
