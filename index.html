@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKNET — The internet for when there isn't one</title>
+<meta name="description" content="ARKNET makes rugged, off-grid devices that put Wikipedia, maps, medical and survival guides, private communication and home security in your hands — with no internet, no cell service, and no power grid. Built in Tampa.">
+<style>
+  :root{--oxblood:#4a1420;--oxblood-deep:#24090f;--oxblood-panel:#38101a;--oxblood-line:rgba(201,162,74,.35);--brass:#c9a24a;--brass-bright:#e8ca80;--cream:#f3ead6;--cream-dim:#c6b596;--black:#140809}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Georgia",serif;background:var(--oxblood-deep);color:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .tm{font-size:.55em;vertical-align:super}
+  h1,h2,.brand,.name,.band p,.cta,.navbrand,.eyebrow,.navcta{font-family:"Arial Black","Arial",sans-serif}
+  nav{position:sticky;top:0;z-index:20;background:rgba(20,8,9,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--oxblood-line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .navbrand{color:var(--brass-bright);letter-spacing:3px;font-size:18px;font-weight:900}
+  .navcta{font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--black);background:var(--brass);padding:9px 18px;border-radius:5px;text-decoration:none}
+  .navcta:hover{background:var(--brass-bright)}
+  header{position:relative;text-align:center;padding:70px 24px 78px;background:radial-gradient(circle at 50% -10%, #611c2b, var(--oxblood-deep) 65%);border-bottom:2px solid var(--brass)}
+  .patch{display:inline-block;border:2px solid var(--brass);border-radius:14px;padding:12px 30px;background:var(--oxblood-panel);box-shadow:0 0 0 3px var(--oxblood-deep),0 8px 22px rgba(0,0,0,.55);margin-bottom:30px}
+  .brand{letter-spacing:5px;font-size:32px;font-weight:900;color:var(--brass-bright)}
+  h1{font-size:clamp(32px,6.2vw,60px);line-height:1.04;text-transform:uppercase;letter-spacing:1px;margin-bottom:18px}
+  .tagline{font-style:italic;font-size:clamp(17px,2.7vw,24px);color:var(--brass-bright)}
+  .rule{height:1px;background:var(--brass);opacity:.5;max-width:280px;margin:22px auto}
+  .sub{color:var(--cream-dim);font-size:17px;max-width:640px;margin:16px auto 0}
+  .cta{display:inline-block;margin-top:32px;background:var(--brass);color:var(--black);font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:16px 38px;border-radius:6px;font-size:15px}
+  .cta:hover{background:var(--brass-bright)}
+  .cta.ghost{background:transparent;color:var(--brass-bright);border:2px solid var(--brass);margin-left:10px}
+  .art{border:2px dashed var(--oxblood-line);border-radius:12px;background:var(--oxblood-panel);color:var(--cream-dim);font-family:"Arial",sans-serif;font-size:13px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;min-height:220px}
+  .art span{max-width:340px}
+  .hero-art{max-width:760px;margin:36px auto 0;min-height:300px}
+  section{padding:64px 0}
+  .eyebrow{color:var(--brass);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800;text-align:center;margin-bottom:12px}
+  h2{text-align:center;font-size:clamp(24px,4vw,36px);text-transform:uppercase;letter-spacing:1px;color:var(--cream);margin-bottom:14px}
+  .lead{text-align:center;color:var(--cream-dim);font-size:17px;max-width:680px;margin:0 auto 42px}
+  .stakes{background:var(--black)}
+  .stakes .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:10px}
+  .stakes .cell{border-left:3px solid var(--brass);padding:6px 0 6px 18px}
+  .stakes .cell h3{font-family:"Arial",sans-serif;color:var(--brass-bright);font-size:18px;margin-bottom:6px}
+  .stakes .cell p{color:var(--cream-dim);font-size:15px}
+  .models{background:var(--oxblood)}
+  .model{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:34px;background:var(--oxblood-panel);border:1px solid var(--oxblood-line);border-radius:14px;padding:28px}
+  .model:nth-child(even) .mtext{order:2}
+  .model .name{font-size:24px;color:var(--cream);letter-spacing:1px;margin-bottom:4px}
+  .model .role{color:var(--brass-bright);text-transform:uppercase;letter-spacing:1.5px;font-size:12px;font-family:"Arial",sans-serif;margin-bottom:12px}
+  .model p{color:var(--cream-dim);font-size:15.5px}
+  .model .art{min-height:200px}
+  .network{background:var(--oxblood-deep)}
+  .netgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;max-width:900px;margin:0 auto}
+  .netcard{text-align:center;background:var(--oxblood-panel);border:1px solid var(--oxblood-line);border-radius:12px;padding:22px 16px}
+  .netcard .k{font-family:"Arial Black",sans-serif;color:var(--brass-bright);font-size:15px;letter-spacing:1px;margin-bottom:6px}
+  .netcard p{color:var(--cream-dim);font-size:13.5px}
+  .who{background:var(--oxblood)}
+  .whogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+  .whocard{background:var(--oxblood-panel);border:1px solid var(--oxblood-line);border-radius:12px;padding:24px}
+  .whocard h3{font-family:"Arial",sans-serif;color:var(--brass-bright);font-size:17px;margin-bottom:8px}
+  .whocard p{color:var(--cream-dim);font-size:15px}
+  .band{background:var(--black);border-top:2px solid var(--brass);border-bottom:2px solid var(--brass);text-align:center;padding:40px 24px}
+  .band p{letter-spacing:1px;text-transform:uppercase;color:var(--brass-bright);font-size:clamp(15px,2.6vw,20px)}
+  .faq{background:var(--oxblood-deep)}
+  details{max-width:760px;margin:0 auto 14px;background:var(--oxblood-panel);border:1px solid var(--oxblood-line);border-radius:10px;padding:4px 20px}
+  summary{font-family:"Arial",sans-serif;font-weight:700;color:var(--cream);padding:16px 0;cursor:pointer;list-style:none;font-size:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--brass-bright);font-size:20px}
+  details[open] summary::after{content:"\2013"}
+  details p{color:var(--cream-dim);font-size:15px;padding:0 0 18px}
+  .demo{background:var(--oxblood);text-align:center}
+  .demo form{max-width:520px;margin:28px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .demo input{flex:1 1 240px;padding:15px 16px;border-radius:6px;border:1px solid var(--oxblood-line);background:var(--oxblood-deep);color:var(--cream);font-size:15px}
+  .demo button{background:var(--brass);color:var(--black);border:0;font-family:"Arial",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:15px 28px;border-radius:6px;font-size:14px;cursor:pointer}
+  .demo button:hover{background:var(--brass-bright)}
+  .demo .note{color:var(--cream-dim);font-size:13px;margin-top:14px}
+  footer{text-align:center;padding:44px 24px 58px;color:var(--cream-dim);font-size:14px;border-top:1px solid var(--oxblood-line)}
+  footer .fbrand{font-family:"Arial Black",sans-serif;letter-spacing:3px;color:var(--brass-bright);font-size:22px;margin-bottom:10px}
+  footer a{color:var(--cream)}
+  @media(max-width:640px){.model{grid-template-columns:1fr}.model:nth-child(even) .mtext{order:0}.navcta{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span class="navbrand">ARKNET<span class="tm">&trade;</span></span><a class="navcta" href="#demo">Free demo</a></div></nav>
+<header>
+  <div class="patch"><span class="brand">ARKNET<span class="tm">&trade;</span></span></div>
+  <h1>When the grid goes down,<br>you stay online.</h1>
+  <div class="rule"></div>
+  <p class="tagline">The internet for when there isn't one.</p>
+  <p class="sub">Rugged, off-grid devices that put Wikipedia, maps, medical &amp; survival guides, private communication, and home security in your hands — with no internet, no cell service, and no power grid.</p>
+  <div><a class="cta" href="#demo">Request a free local demo</a><a class="cta ghost" href="#lineup">See the lineup</a></div>
+  <div class="art hero-art"><span>[HERO IMAGE — the four ARKNET devices on wet rock at a misty treeline, dusk, oxblood + brass. Drop the finished ad hero here.]</span></div>
+</header>
+<section class="stakes"><div class="wrap">
+  <p class="eyebrow">The moment it matters</p>
+  <h2>No signal. No power. No answers.</h2>
+  <p class="lead">When a hurricane takes the towers and the grid, the smartphone in your pocket becomes a brick. The information your family needs most is locked behind an internet that's gone. ARKNET keeps it in your hands.</p>
+  <div class="grid3">
+    <div class="cell"><h3>Storms &amp; outages</h3><p>Cell and power fail first and recover last. ARKNET doesn't need either.</p></div>
+    <div class="cell"><h3>Dead zones</h3><p>Off-grid, rural, remote — knowledge and comms that work where networks don't.</p></div>
+    <div class="cell"><h3>When you're on your own</h3><p>Medical, repair, navigation and survival references, ready the instant you need them.</p></div>
+  </div>
+</div></section>
+<section class="models" id="lineup"><div class="wrap">
+  <p class="eyebrow">The system</p>
+  <h2>The ARKNET lineup</h2>
+  <p class="lead">Four purpose-built units. Carry one, or run them together as a private off-grid network.</p>
+  <div class="model"><div class="mtext"><div class="name">ARK ONE</div><div class="role">Portable offline library</div><p>A knowledge vault that fits in your pack. The entire reference library — Wikipedia, medical, repair, survival, maps — read on any phone or tablet over ARK ONE's own private WiFi. Grab-and-go, runs for hours on a battery.</p></div><div class="art"><span>[IMAGE — ARK ONE device, oxblood + brass, book icon on screen]</span></div></div>
+  <div class="model"><div class="mtext"><div class="name">ARK WATCH</div><div class="role">Grid-down home security</div><p>A sentry for your home and your valuables that keeps working when the power and internet don't. Local cameras and sensors, alerts to your other ARKNET units — no cloud, no monthly fee, nothing to hack.</p></div><div class="art"><span>[IMAGE — ARK WATCH device, quad-camera view on screen]</span></div></div>
+  <div class="model"><div class="mtext"><div class="name">ARK LINK</div><div class="role">Off-grid mesh communication</div><p>Text your people with no towers, no SIM, no internet. Long-range mesh radio relays messages device to device, so your group stays connected across town or across the property when everything else is down.</p></div><div class="art"><span>[IMAGE — ARK LINK handheld with antenna, mesh icon]</span></div></div>
+  <div class="model"><div class="mtext"><div class="name">ARK CORE</div><div class="role">Home base-station server</div><p>The command post. ARK CORE stores the master library and feeds and updates every ARKNET unit you own. Build your knowledge base once; keep every device in the field current.</p></div><div class="art"><span>[IMAGE — ARK CORE base station, server icon]</span></div></div>
+</div></section>
+<section class="network"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>One private network, no internet</h2>
+  <p class="lead">ARK CORE holds the knowledge at home. Each field unit carries what it needs and runs on its own. The mesh keeps them talking when the grid is down.</p>
+  <div class="netgrid">
+    <div class="netcard"><div class="k">ARK CORE</div><p>Master library &amp; updates, at home</p></div>
+    <div class="netcard"><div class="k">ARK ONE</div><p>Carries the library into the field</p></div>
+    <div class="netcard"><div class="k">ARK WATCH</div><p>Guards home, reports back</p></div>
+    <div class="netcard"><div class="k">ARK LINK</div><p>Mesh ties it all together</p></div>
+    <div class="netcard"><div class="k">Your phone</div><p>Reads any unit over its WiFi</p></div>
+  </div>
+</div></section>
+<section class="who"><div class="wrap">
+  <p class="eyebrow">Who it's for</p>
+  <h2>For people who'd rather be ready</h2>
+  <div class="whogrid">
+    <div class="whocard"><h3>Families</h3><p>Keep your household informed, connected and protected when the grid can't help you.</p></div>
+    <div class="whocard"><h3>Preppers</h3><p>The knowledge and comms backbone of a serious kit — not another plastic gadget.</p></div>
+    <div class="whocard"><h3>Rural &amp; off-grid</h3><p>Reference, security and messaging that work miles past the last cell tower.</p></div>
+    <div class="whocard"><h3>Veterans &amp; pros</h3><p>Field-grade gear built to be trusted when it counts.</p></div>
+  </div>
+</div></section>
+<div class="band"><p>Built in Tampa &nbsp;&middot;&nbsp; Powered by solar or battery &nbsp;&middot;&nbsp; Free local demo</p></div>
+<section class="faq"><div class="wrap">
+  <p class="eyebrow">Questions</p>
+  <h2>Straight answers</h2>
+  <details><summary>Does it really work with no internet?</summary><p>Yes. Everything lives on the device. You connect your phone or tablet to the unit's own WiFi and read it directly — no cell service, no Wi-Fi router, no internet.</p></details>
+  <details><summary>What's actually on it?</summary><p>An offline copy of Wikipedia, plus medical, repair, survival and reference libraries, and offline maps. Content is open-source, licensed, or public domain.</p></details>
+  <details><summary>How is it powered?</summary><p>Wall power, a battery bank, or solar. It sips power, so a modest battery runs it for hours and a small panel keeps it going.</p></details>
+  <details><summary>Do I need to be technical?</summary><p>No. Turn it on, join its WiFi, and read. We set it up; you use it.</p></details>
+  <details><summary>Can I see one before I buy?</summary><p>Yes — we offer free local demos in the Tampa Bay area. Request one below.</p></details>
+</div></section>
+<section class="demo" id="demo"><div class="wrap">
+  <p class="eyebrow">Get started</p>
+  <h2>See it work before the storm does</h2>
+  <p class="lead">Free local demo in Tampa Bay. Leave your email and we'll reach out.</p>
+  <form onsubmit="event.preventDefault();this.querySelector('.note').textContent='Thanks — we will be in touch shortly.';">
+    <input type="email" placeholder="your@email.com" required aria-label="Email">
+    <button type="submit">Request demo</button>
+    <div class="note"></div>
+  </form>
+</div></section>
+<footer>
+  <div class="fbrand">ARKNET<span class="tm">&trade;</span></div>
+  <p>Off-grid knowledge, communication &amp; security. Tampa Bay, Florida.</p>
+  <p>arkgear.net &nbsp;&middot;&nbsp; <a href="mailto:hello@arkgear.net">hello@arkgear.net</a> &nbsp;&middot;&nbsp; [your phone]</p>
+</footer>
+</body>
+</html>
